@@ -28,16 +28,14 @@ class PelangganController extends Controller
      */
     public function store(Request $request)
     {
-        $data['first_name'] = $request->first_name;
-		$data['last_name'] = $request->last_name;
-		$data['birthday'] = $request->birthday;
-		$data['gender'] = $request->gender;
-		$data['email'] = $request->email;
-		$data['phone'] = $request->phone;
+    $data['name'] = $request->name;
+    $data['email'] = $request->email;
+    $data['password'] = Hash::make($request->password);
 
-		Pelanggan::create($data);
+    User::create($data);
 
-		return redirect()->route('pelanggan.index')->with('success','Penambahan Data Berhasil!');
+    return redirect()->route('user.index')
+        ->with('success', 'Penambahan Data User Berhasil!');
     }
 
     /**
@@ -83,7 +81,7 @@ class PelangganController extends Controller
     {
         $pelanggan = Pelanggan::findOrFail($id);
 
-    $pelanggan->delete();
+    $user->delete();
     return redirect()->route('pelanggan.index')->with('success','Data berhasil dihapus');
     }
 }
