@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\User;
 
 class UserController extends Controller
 {
@@ -20,7 +21,7 @@ class UserController extends Controller
      */
     public function create()
     {
-        return view('admin.pelanggan.create');
+        return view('admin.user.create');
         $data['password'] = Hash::make($request->password);
     }
 
@@ -35,9 +36,9 @@ class UserController extends Controller
 		$data['email'] = $request->email;
 		$data['phone'] = $request->phone;
 
-		Pelanggan::create($data);
+		User::create($data);
 
-		return redirect()->route('pelanggan.index')->with('success','Penambahan Data Berhasil!');
+		return redirect()->route('user.index')->with('success','Penambahan Data Berhasil!');
     }
 
     /**
